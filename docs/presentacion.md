@@ -21,7 +21,7 @@ The spectrum is organized by the symmetry of the states:
   constriction.
 
 This single rule explains why the first excited state oscillates out of phase
-with the ground state in `figures/EvsXiUniforme.png`.
+with the ground state in `figures/thesis/EvsXiUniforme.png`.
 
 ## 3. The counterintuitive field result
 

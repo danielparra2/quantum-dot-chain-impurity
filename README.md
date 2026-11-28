@@ -44,17 +44,14 @@ A quantum dot is a nanostructure that confines a charge carrier in all three spa
 ## 2. The system
 
 <p align="center">
-  <img src="figures/chain_schematic.jpg" alt="Schematic of the five-dot chain and its confinement potential profile" width="72%">
+  <img src="figures/thesis/chain_schematic.png" alt="Schematic of the five-dot chain and its confinement potential profile" width="90%">
 </p>
 
 Five circular GaAs dots of radius R = 30 nm embedded in an Al<sub>0.3</sub>Ga<sub>0.7</sub>As matrix. A donor impurity sits at position x<sub>i</sub> along the chain axis. The parameter d is the inter-dot gap (d = 0 → touching dots, d = 10 nm → 10 nm gap). The in-plane Hamiltonian in the effective-mass approximation is:
 
-$$
-\hat H = -\frac{\hbar^2}{2m^*}\nabla^2
-\;+\; V_{\text{conf}}(\mathbf r)
-\;-\; \frac{e^2}{4\pi\varepsilon_0\varepsilon_r\,|\mathbf r-\mathbf r_i|}
-\;+\; e\,\mathbf F\cdot\mathbf r .
-$$
+<p align="center">
+  <img src="figures/thesis/hamiltonian.png" alt="Effective-mass Hamiltonian of the five-dot chain" width="95%">
+</p>
 
 **Material and numerical parameters**
 
@@ -78,11 +75,11 @@ The full method, mesh strategy and export procedure are in [`docs/metodo.md`](do
 The uniform chain (all five dots of radius R = 30 nm, equal gaps d) is scanned with the impurity at position x<sub>i</sub> along the chain axis.
 
 <p align="center">
-  <img src="figures/EvsXiUniforme.png" alt="Energy of the first ten states versus impurity position for d = -10, 0 and 10 nm" width="90%">
+  <img src="figures/thesis/EvsXiUniforme.png" alt="Energy of the first ten states versus impurity position for d = -10, 0 and 10 nm, with the ground-state inset" width="90%">
 </p>
 
 <p align="center">
-  <sub><b>Energy vs impurity position.</b> First ten eigenvalues vs x<sub>i</sub> for d = −10, 0 and 10 nm (from <code>data/eigenvalues.csv</code>). The ground state is pinned near <b>−21.41 meV</b>, close to the isolated 2D donor (−21.90 meV): <b>Coulomb wins over confinement</b>. The inset resolves the sub-meV oscillations.</sub>
+  <sub><b>Energy vs impurity position.</b> First ten eigenvalues vs x<sub>i</sub> for d = −10, 0 and 10 nm (from <code>data/eigenvalues.csv</code>). The ground state is pinned near <b>−21.41 meV</b>, close to the isolated 2D donor (−21.90 meV): <b>Coulomb wins over confinement</b>. Inset <b>a<sub>1</sub>)</b> resolves the sub-meV oscillations; the red dots mark x<sub>i</sub> = −110, 0 and 25 nm. (Figure from the thesis.)</sub>
 </p>
 
 <p align="center">
@@ -100,7 +97,7 @@ The uniform chain (all five dots of radius R = 30 nm, equal gaps d) is scanned w
 The first four dots keep R = 30 nm; the fifth dot has radius R<sub>5</sub>, which scans from 10 to 60 nm. No impurity is present. The data are in `data/eigenvalues.csv`.
 
 <p align="center">
-  <img src="figures/EvsR5_noImpureza_orbitales.png" alt="Energy versus R5 with orbital insets at R5 = 10, 35 and 50 nm" width="90%">
+  <img src="figures/thesis/EvsR5_noImpureza_orbitales.png" alt="Energy versus R5 with orbital insets at R5 = 10, 35 and 50 nm" width="90%">
 </p>
 
 <p align="center">
@@ -126,11 +123,11 @@ An electric field F is applied along the chain axis. The ground state changes ch
 </p>
 
 <p align="center">
-  <img src="figures/EvsF_uniforme.png" alt="Energy versus electric field for the uniform chain, three panels for d = -10, 0 and 10 nm" width="90%">
+  <img src="figures/thesis/Momentos_dipolares_uniforme.png" alt="Induced dipole versus electric field for the uniform chain, three panels for d = -10, 0 and 10 nm" width="90%">
 </p>
 
 <p align="center">
-  <sub><b>Energy vs electric field (uniform chain).</b> The critical field is <b>inversely proportional to d</b>: 1.2 → 1.0 → 0.8 kV/cm for d = −10 → 0 → 10 nm. A more separated chain is easier to polarize — the opposite of the naive expectation.</sub>
+  <sub><b>Induced dipole vs electric field (uniform chain).</b> The plateaus are <b>p<sub>1</sub> = −9.89, −12.00, −15.00</b> and <b>p<sub>2</sub> = 10.42, 12.53, 15.30</b> (a.u.) for d = −10, 0, 10 nm. The critical field is <b>inversely proportional to d</b>: 1.2 → 1.0 → 0.8 kV/cm. The lower panels show the electron before and after the field-induced localization transition. (Figure from the thesis.)</sub>
 </p>
 
 ---
@@ -139,7 +136,7 @@ An electric field F is applied along the chain axis. The ground state changes ch
 
 ```bash
 pip install -r requirements.txt
-python scripts/make_figures.py     # regenerate the five figures
+python scripts/make_figures.py     # regenerate the five figures in figures/generated/
 jupyter lab notebooks/analysis.ipynb
 ```
 
@@ -164,6 +161,16 @@ keeps the provenance of every source file.
 ---
 
 ## 7. Full manuscript
+
+<p align="center">
+  <a href="https://github.com/danielparra2/Tesis-Pregrado-UIS-Puntos-Cuanticos">
+    <img src="figures/thesis/cover.png" alt="Cover of the laureate thesis" width="45%">
+  </a>
+</p>
+
+<p align="center">
+  <sub><b>Laureate thesis (UIS, 2026).</b> Click the cover to open the full manuscript.</sub>
+</p>
 
 The complete manuscript (derivations, COMSOL method, extended results) is in [`Tesis-Pregrado-UIS-Puntos-Cuanticos`](https://github.com/danielparra2/Tesis-Pregrado-UIS-Puntos-Cuanticos).
 

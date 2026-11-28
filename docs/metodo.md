@@ -128,7 +128,7 @@ These are the results worth highlighting when explaining the thesis.
   lobe occupies a neighbouring cavity.
 
 This rule explains why the first excited state oscillates out of phase with the ground state in
-`figures/EvsXiUniforme.png`.
+`figures/thesis/EvsXiUniforme.png`.
 
 ### 7.2 The ground state is pinned by the donor
 
@@ -163,7 +163,7 @@ The asymmetry also affects the dipole hierarchy: in the symmetric chain `|p_1| <
 
 When the descending fifth level meets a chain state with the **same s-type symmetry**, the two
 levels repel instead of crossing. This is the anticrossing around `R_5 = 35 nm` in
-`figures/EvsR5_noImpureza_orbitales.png`. The orbitals hybridize and the charge transfer becomes
+`figures/thesis/EvsR5_noImpureza_orbitales.png`. The orbitals hybridize and the charge transfer becomes
 asymmetric.
 
 ## 8. Caveats

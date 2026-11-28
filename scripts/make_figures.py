@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate the five scientific figures from ``data/eigenvalues.csv``.
+"""Regenerate the five analysis figures from ``data/eigenvalues.csv``.
+
+The outputs go to ``figures/generated/``. The polished figures used in the
+README live in ``figures/thesis/``.
 
 Run from the repository root:
 

@@ -19,4 +19,4 @@ jupyter lab analysis.ipynb
 ```
 
 The committed notebook has no outputs. Running it regenerates the figures in
-`../figures/`.
+`../figures/generated/`.

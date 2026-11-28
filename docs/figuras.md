@@ -1,25 +1,40 @@
 # Figure and animation index
 
-Relationship between the files in `figures/`, the physical result they show and
-the code that produces them.
+Relationship between the files in `figures/`, the result they show and the code
+or source they come from.
 
-## Scientific figures
+## Thesis assets (`figures/thesis/`)
 
-| File | Result | Produced by |
-|---|---|---|
-| `EvsXiUniforme.png` | Energy vs impurity position for the uniform chain (d = -10, 0, 10 nm) | `scripts/make_figures.py` |
-| `EvsxiR5.png` | Energy vs impurity position for the non-uniform chain (`R5 = 10` and `50 nm`) | `scripts/make_figures.py` |
-| `EvsR5_noImpureza.png` | Energy vs `R5`, no impurity | `scripts/make_figures.py` |
-| `EvsR5xi_0.png` | Energy vs `R5`, impurity at `x_i = 0` | `scripts/make_figures.py` |
-| `EvsF_uniforme.png` | Energy vs electric field, uniform chain | `scripts/make_figures.py` |
-
-## Static schematics and composites
+These are the final figures used in the README; they come from the thesis
+manuscript and are kept as static assets.
 
 | File | Content |
 |---|---|
-| `EvsR5_noImpureza_orbitales.png` | Same scan as above, with COMSOL orbital insets at the avoided crossings (thesis composite) |
+| `chain_schematic.png` | Five-dot chain, radii, impurity and potential profile (thesis, p. 25) |
+| `hamiltonian.png` | Effective-mass Hamiltonian, compiled from the exact thesis equation |
+| `EvsXiUniforme.png` | Energy vs impurity position for the uniform chain, with inset `a1` |
+| `Momentos_dipolares_uniforme.png` | Induced dipole vs electric field, with the orbital insets |
+| `EvsR5_noImpureza_orbitales.png` | Energy vs `R5` with orbital insets at the avoided crossings |
+| `cover.png` | Cover of the laureate thesis (UIS, 2026) |
+
+## Generated analysis figures (`figures/generated/`)
+
+These are regenerated from `data/eigenvalues.csv` by `scripts/make_figures.py`.
+They use the same data as the thesis figures but a simpler plotting style.
+
+| File | Result |
+|---|---|
+| `EvsXiUniforme.png` | Energy vs impurity position, uniform chain |
+| `EvsxiR5.png` | Energy vs impurity position, non-uniform chain (`R5 = 10` and `50 nm`) |
+| `EvsR5_noImpureza.png` | Energy vs `R5`, no impurity |
+| `EvsR5xi_0.png` | Energy vs `R5`, impurity at `x_i = 0` |
+| `EvsF_uniforme.png` | Energy vs electric field, uniform chain |
+
+## Static schematics
+
+| File | Content |
+|---|---|
 | `symmetry_s_p.png` | s-type (no node) vs p-type (one node) orbitals |
-| `chain_schematic.jpg` | Five-dot chain and potential profile (thesis schematic) |
 | `impurity_atom.png` | Donor impurity and electron (thesis schematic) |
 | `malla_dominio.png` | Multiscale mesh and Dirichlet boundary, from `scripts/malla_dominio.py` |
 
@@ -43,5 +58,5 @@ the code that produces them.
 | File | Content |
 |---|---|
 | `qdchain/` | `data.py` (load and select), `physics.py` (`fit_two_lines`, dipole), `plots.py` (figures) |
-| `scripts/make_figures.py` | Regenerates the five scientific figures and prints the dipole summary |
+| `scripts/make_figures.py` | Regenerates the five analysis figures and prints the dipole summary |
 | `notebooks/analysis.ipynb` | The three effects of the thesis, step by step |

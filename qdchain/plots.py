@@ -14,7 +14,7 @@ import pandas as pd
 
 from .data import case, modes
 
-FIGS = Path(__file__).resolve().parent.parent / "figures"
+FIGS = Path(__file__).resolve().parent.parent / "figures" / "generated"
 D_VALUES = (-10, 0, 10)
 R5_VALUES = (10.0, 50.0)
 N_MODES = 10
