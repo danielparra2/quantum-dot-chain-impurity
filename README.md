@@ -1,6 +1,6 @@
 <div align="center">
 
-# Five quantum dots, one impurity, and a field
+# Effect of a donor impurity on the optoelectronic properties of a linear quantum dot chain
 
 ### How a single donor rewrites the spectrum of a quantum dot chain
 
@@ -49,13 +49,13 @@ A quantum dot is a nanostructure that confines a charge carrier in all three spa
 ## 2. The system
 
 <p align="center">
-  <img src="figures/thesis/chain_schematic.png" alt="Schematic of the five-dot chain and its confinement potential profile" width="90%">
+  <img src="figures/schematic.png" alt="Schematic of the five-dot chain and its confinement potential profile" width="90%">
 </p>
 
 Five circular GaAs dots of radius R = 30 nm embedded in an Al<sub>0.3</sub>Ga<sub>0.7</sub>As matrix. A donor impurity sits at position x<sub>i</sub> along the chain axis. The parameter d is the inter-dot gap (d = 0 → touching dots, d = 10 nm → 10 nm gap). The in-plane Hamiltonian in the effective-mass approximation is:
 
 <p align="center">
-  <img src="figures/thesis/hamiltonian.png" alt="Effective-mass Hamiltonian of the five-dot chain" width="95%">
+  <img src="figures/hamiltonian.png" alt="Effective-mass Hamiltonian of the five-dot chain" width="95%">
 </p>
 
 **Material and numerical parameters**
@@ -71,30 +71,30 @@ Five circular GaAs dots of radius R = 30 nm embedded in an Al<sub>0.3</sub>Ga<su
 
 Solved with 2D finite elements, quadratic Lagrange elements on an unstructured triangular mesh with geometric refinement towards the donor. Generalized eigenvalue problem `K u = E M u`, shift-invert solver. Validation against the exact 2D donor: **≤ 0.008 meV**. The same problem was independently cross-checked with a from-scratch FEM code: [`2d-hydrogen-atom-hydrogenic-impurity`](https://github.com/danielparra2/2d-hydrogen-atom-hydrogenic-impurity).
 
-The full method, mesh strategy and export procedure are in [`docs/metodo.md`](docs/metodo.md).
+The physics, method and defense notes are in the thesis repository linked below.
 
 ---
 
-## 3. Effect of impurity position (uniform chain)
+## 3. Uniform chain — impurity position
 
 The uniform chain (all five dots of radius R = 30 nm, equal gaps d) is scanned with the impurity at position x<sub>i</sub> along the chain axis.
 
 <p align="center">
-  <img src="figures/thesis/EvsXiUniforme.png" alt="Energy of the first ten states versus impurity position for d = -10, 0 and 10 nm, with the ground-state inset" width="90%">
+  <img src="figures/generated/fig09_uniform_impurity_position.png" alt="Energy of the first ten states versus impurity position for d = -10, 0 and 10 nm, with the ground-state inset" width="90%">
 </p>
 
 <p align="center">
-  <sub><b>Energy vs impurity position.</b> First ten eigenvalues vs x<sub>i</sub> for d = −10, 0 and 10 nm (from <code>data/eigenvalues.csv</code>). The ground state is pinned near <b>−21.41 meV</b>, close to the isolated 2D donor (−21.90 meV): <b>Coulomb wins over confinement</b>. Inset <b>a<sub>1</sub>)</b> resolves the sub-meV oscillations; the red dots mark x<sub>i</sub> = −110, 0 and 25 nm. (Figure from the thesis.)</sub>
+  <sub><b>Energy vs impurity position.</b> First ten eigenvalues vs x<sub>i</sub> for d = −10, 0 and 10 nm. The ground state is pinned near <b>−21.41 meV</b>, close to the isolated 2D donor (−21.90 meV): <b>Coulomb wins over confinement</b>. Inset <b>a<sub>1</sub>)</b> resolves the sub-meV oscillations; the red dots mark x<sub>i</sub> = −110, 0 and 25 nm.</sub>
 </p>
 
 ---
 
-## 4. Effect of non-uniformity, no impurity
+## 4. Non-uniform chain — fifth-dot radius
 
-The first four dots keep R = 30 nm; the fifth dot has radius R<sub>5</sub>, which scans from 10 to 60 nm. No impurity is present. The data are in `data/eigenvalues.csv`.
+The first four dots keep R = 30 nm; the fifth dot has radius R<sub>5</sub>, which scans from 10 to 60 nm. No impurity is present.
 
 <p align="center">
-  <img src="figures/thesis/EvsR5_noImpureza_orbitales.png" alt="Energy versus R5 with orbital insets at R5 = 10, 35 and 50 nm" width="90%">
+  <img src="figures/generated/fig15_nonuniform_R5_no_impurity.png" alt="Energy versus R5 with orbital insets at R5 = 10, 35 and 50 nm" width="90%">
 </p>
 
 <p align="center">
@@ -107,9 +107,9 @@ The first four dots keep R = 30 nm; the fifth dot has radius R<sub>5</sub>, whic
 
 ---
 
-## 5. Effect of electric field
+## 5. Uniform chain — electric field
 
-An electric field F is applied along the chain axis. The ground state changes character at an anticrossing (localization transition). Data in `data/eigenvalues.csv`.
+An electric field F is applied along the chain axis. The ground state changes character at an anticrossing (localization transition).
 
 <p align="center">
   <img src="figures/animations/field_battery_devil.gif" alt="A battery applies an electric field and a cartoon devil drags the electron across the chain" width="62%">
@@ -120,40 +120,40 @@ An electric field F is applied along the chain axis. The ground state changes ch
 </p>
 
 <p align="center">
-  <img src="figures/thesis/Momentos_dipolares_uniforme.png" alt="Induced dipole versus electric field for the uniform chain, three panels for d = -10, 0 and 10 nm" width="90%">
+  <img src="figures/generated/fig11_uniform_dipole.png" alt="Induced dipole versus electric field for the uniform chain, three panels for d = -10, 0 and 10 nm" width="90%">
 </p>
 
 <p align="center">
-  <sub><b>Induced dipole vs electric field (uniform chain).</b> The plateaus are <b>p<sub>1</sub> = −9.89, −12.00, −15.00</b> and <b>p<sub>2</sub> = 10.42, 12.53, 15.30</b> (a.u.) for d = −10, 0, 10 nm. The critical field is <b>inversely proportional to d</b>: 1.2 → 1.0 → 0.8 kV/cm. The lower panels show the electron before and after the field-induced localization transition. (Figure from the thesis.)</sub>
+  <sub><b>Induced dipole vs electric field (uniform chain).</b> The plateaus are <b>p<sub>1</sub> = −9.89, −12.00, −15.00</b> and <b>p<sub>2</sub> = 10.42, 12.53, 15.30</b> (a.u.) for d = −10, 0, 10 nm. The critical field is <b>inversely proportional to d</b>: 1.2 → 1.0 → 0.8 kV/cm. The lower panels show the electron before and after the field-induced localization transition.</sub>
 </p>
 
 ---
 
-## 6. Run it
+## 6. Reproducing the thesis figures
+
+Everything is generated from **one CSV** and **one script**:
 
 ```bash
 pip install -r requirements.txt
-python scripts/make_figures.py     # regenerate the five figures in figures/generated/
-jupyter lab notebooks/analysis.ipynb
+python make_figures.py
 ```
 
-No FEM is re-run. The notebook and the figure script read the single tidy table
-`data/eigenvalues.csv`, which already contains every sweep, mode and eigenvalue.
+The outputs are written to `figures/generated/` with the thesis figure numbers.
 
-| Notebook | What it does |
-|---|---|
-| [`analysis.ipynb`](notebooks/analysis.ipynb) | The three effects of the thesis, step by step |
-
-**Data layout**
-
-| File | Contents |
-|---|---|
-| `data/eigenvalues.csv` | One row per eigenvalue: `effect`, `chain`, `d_nm`, `R5_nm`, `xi_nm`, `sweep`, `sweep_value`, `sweep_unit`, `mode`, `E_eV`, `source_file` (18 exports, 117,335 rows) |
-| `data/manifest.csv` | model, version and export date for each of the 18 source files |
-
-The tidy table contains every sweep, mode and eigenvalue used in the figures.
-The eigenvalue data were obtained with COMSOL Multiphysics 6.3/6.4;
-[`data/manifest.csv`](data/manifest.csv) keeps the provenance of every source file.
+| Thesis figure | Output | Chain |
+|---|---|---|
+| 9 | `fig09_uniform_impurity_position.png` | uniform |
+| 10 | `fig10_uniform_electric_field.png` | uniform |
+| 11 | `fig11_uniform_dipole.png` | uniform |
+| 13 | `fig13_nonuniform_impurity_R5-10.png` | non-uniform |
+| 14 | `fig14_nonuniform_impurity_R5-50.png` | non-uniform |
+| 15 | `fig15_nonuniform_R5_no_impurity.png` | non-uniform |
+| 16 | `fig16_nonuniform_R5_xi0.png` | non-uniform |
+| 17 | `fig17_nonuniform_R5_xiR5.png` | non-uniform |
+| 18a | `fig18a_nonuniform_field_R5-10.png` | non-uniform |
+| 18b | `fig18b_nonuniform_field_R5-50.png` | non-uniform |
+| 19a | `fig19a_nonuniform_dipole_R5-10.png` | non-uniform |
+| 19b | `fig19b_nonuniform_dipole_R5-50.png` | non-uniform |
 
 ---
 
@@ -161,7 +161,7 @@ The eigenvalue data were obtained with COMSOL Multiphysics 6.3/6.4;
 
 <p align="center">
   <a href="https://github.com/danielparra2/Tesis-Pregrado-UIS-Puntos-Cuanticos">
-    <img src="figures/thesis/cover.png" alt="Cover of the laureate thesis" width="45%">
+    <img src="figures/cover.png" alt="Cover of the laureate thesis" width="45%">
   </a>
 </p>
 
@@ -173,16 +173,14 @@ The complete manuscript (derivations, numerical method, extended results) is in 
 
 ---
 
-## 8. Limitations
+## 8. Data, code and contact
 
-- The model is two-dimensional (in-plane), with a circular domain and a fixed
-  effective mass `m* = 0.067 m0` and permittivity `εr = 12.9` for GaAs.
-- The Hamiltonian uses the effective-mass approximation; band non-parabolicity
-  and the full AlGaAs barrier are not included.
-- The eigenvalues are the existing simulation exports. The FEM is not re-run by the
-  notebooks, and the `.mph` models are not part of this repository.
-- The critical field and the dipole plateaus come from a two-line fit around
-  the anticrossing; they are estimates for the exported parameter ranges.
+- **Data:** `data/eigenvalues.csv` — one row per eigenvalue, 27 exports, 153,575 rows.
+- **Reproduction:** `make_figures.py` reads that single CSV and rebuilds figures 9–19.
+- **Related code:** the 2D hydrogenic-impurity companion implementation is in [`2d-hydrogen-atom-hydrogenic-impurity`](https://github.com/danielparra2/2d-hydrogen-atom-hydrogenic-impurity).
+- **Requests:** the original exports, the simulation files, the thesis source and the full analysis are available on request at [sasukeda25@gmail.com](mailto:sasukeda25@gmail.com).
+
+The eigenvalue data were obtained with COMSOL Multiphysics 6.3/6.4.
 
 ---
 
@@ -196,7 +194,7 @@ If you use this material, please cite it via [`CITATION.cff`](CITATION.cff).
 
 <div align="center">
 
-**Built with Python (NumPy, pandas, Matplotlib).**  
+**Built with Python (NumPy, pandas, Matplotlib).**
 **Author:** [Daniel Parra Parra](https://github.com/danielparra2) · sasukeda25@gmail.com
 
 </div>
