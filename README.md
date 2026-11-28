@@ -13,6 +13,11 @@
 
 **BSc Physics thesis · Universidad Industrial de Santander (UIS) · 2026**
 
+<br>
+<img src="figures/animations/donor_acceptor_battle.gif" alt="Cartoon: a crystal monster and a devil pull the electron between the fifth dot and the rest of the chain" width="58%">
+<br>
+<sub><b>Donor or acceptor?</b> The fifth dot fights for the electron.</sub>
+
 </div>
 
 ---
@@ -28,13 +33,13 @@ A quantum dot is a nanostructure that confines a charge carrier in all three spa
 </p>
 
 <p align="center">
-  <sub><b>Localization.</b> The probability density follows the impurity as it moves along the chain axis (COMSOL, uniform chain, d = 0 nm).</sub>
+  <sub><b>Localization.</b> The probability density follows the impurity as it moves along the chain axis (uniform chain, d = 0 nm).</sub>
 </p>
 
 <details>
 <summary><b>Easter egg: Michin, the quantum cat</b> (click)</summary>
 <p align="center">
-  <img src="figures/animations/quantum_cat.gif" alt="Cat-shaped wavefunction eigenmode in COMSOL" width="46%"><br>
+  <img src="figures/animations/quantum_cat.gif" alt="Cat-shaped wavefunction eigenmode" width="46%"><br>
   <sub>An electron could be confined in any geometry — including a cat. The real cat is named Michin.</sub>
 </p>
 </details>
@@ -64,7 +69,7 @@ Five circular GaAs dots of radius R = 30 nm embedded in an Al<sub>0.3</sub>Ga<su
 | a* | 10.19 nm | Effective Bohr radius |
 | Ry* | 5.478 meV | Effective Rydberg |
 
-Solved with 2D finite elements (COMSOL), quadratic Lagrange elements on an unstructured triangular mesh with geometric refinement towards the donor. Generalized eigenvalue problem `K u = E M u`, shift-invert solver. Validation against the exact 2D donor: **≤ 0.008 meV**. The same problem was independently cross-checked with a from-scratch FEM code: [`2d-hydrogen-atom-hydrogenic-impurity`](https://github.com/danielparra2/2d-hydrogen-atom-hydrogenic-impurity).
+Solved with 2D finite elements, quadratic Lagrange elements on an unstructured triangular mesh with geometric refinement towards the donor. Generalized eigenvalue problem `K u = E M u`, shift-invert solver. Validation against the exact 2D donor: **≤ 0.008 meV**. The same problem was independently cross-checked with a from-scratch FEM code: [`2d-hydrogen-atom-hydrogenic-impurity`](https://github.com/danielparra2/2d-hydrogen-atom-hydrogenic-impurity).
 
 The full method, mesh strategy and export procedure are in [`docs/metodo.md`](docs/metodo.md).
 
@@ -80,14 +85,6 @@ The uniform chain (all five dots of radius R = 30 nm, equal gaps d) is scanned w
 
 <p align="center">
   <sub><b>Energy vs impurity position.</b> First ten eigenvalues vs x<sub>i</sub> for d = −10, 0 and 10 nm (from <code>data/eigenvalues.csv</code>). The ground state is pinned near <b>−21.41 meV</b>, close to the isolated 2D donor (−21.90 meV): <b>Coulomb wins over confinement</b>. Inset <b>a<sub>1</sub>)</b> resolves the sub-meV oscillations; the red dots mark x<sub>i</sub> = −110, 0 and 25 nm. (Figure from the thesis.)</sub>
-</p>
-
-<p align="center">
-  <img src="figures/animations/donor_acceptor_battle.gif" alt="Cartoon: a crystal monster and a devil pull the electron between the fifth dot and the rest of the chain" width="62%">
-</p>
-
-<p align="center">
-  <sub><b>Donor or acceptor?</b> The fifth dot fights for the electron. Its size decides who wins.</sub>
 </p>
 
 ---
@@ -119,7 +116,7 @@ An electric field F is applied along the chain axis. The ground state changes ch
 </p>
 
 <p align="center">
-  <sub><b>The thesis in one loop.</b> The battery applies the field; the devil drags the electron across the chain; the induced dipole flips. The curves behind the cartoon are the real COMSOL simulation.</sub>
+  <sub><b>The thesis in one loop.</b> The battery applies the field; the devil drags the electron across the chain; the induced dipole flips. The curves behind the cartoon are the real simulation.</sub>
 </p>
 
 <p align="center">
@@ -152,11 +149,11 @@ No FEM is re-run. The notebook and the figure script read the single tidy table
 | File | Contents |
 |---|---|
 | `data/eigenvalues.csv` | One row per eigenvalue: `effect`, `chain`, `d_nm`, `R5_nm`, `xi_nm`, `sweep`, `sweep_value`, `sweep_unit`, `mode`, `E_eV`, `source_file` (18 exports, 117,335 rows) |
-| `data/manifest.csv` | COMSOL model, version and export date for each of the 18 source files |
+| `data/manifest.csv` | model, version and export date for each of the 18 source files |
 
-The tidy table is built from the original COMSOL exports; the raw `.txt` files
-are not included in the repository. [`data/manifest.csv`](data/manifest.csv)
-keeps the provenance of every source file.
+The tidy table contains every sweep, mode and eigenvalue used in the figures.
+The eigenvalue data were obtained with COMSOL Multiphysics 6.3/6.4;
+[`data/manifest.csv`](data/manifest.csv) keeps the provenance of every source file.
 
 ---
 
@@ -172,7 +169,7 @@ keeps the provenance of every source file.
   <sub><b>Laureate thesis (UIS, 2026).</b> Click the cover to open the full manuscript.</sub>
 </p>
 
-The complete manuscript (derivations, COMSOL method, extended results) is in [`Tesis-Pregrado-UIS-Puntos-Cuanticos`](https://github.com/danielparra2/Tesis-Pregrado-UIS-Puntos-Cuanticos).
+The complete manuscript (derivations, numerical method, extended results) is in [`Tesis-Pregrado-UIS-Puntos-Cuanticos`](https://github.com/danielparra2/Tesis-Pregrado-UIS-Puntos-Cuanticos).
 
 ---
 
@@ -182,7 +179,7 @@ The complete manuscript (derivations, COMSOL method, extended results) is in [`T
   effective mass `m* = 0.067 m0` and permittivity `εr = 12.9` for GaAs.
 - The Hamiltonian uses the effective-mass approximation; band non-parabolicity
   and the full AlGaAs barrier are not included.
-- The eigenvalues are the existing COMSOL exports. The FEM is not re-run by the
+- The eigenvalues are the existing simulation exports. The FEM is not re-run by the
   notebooks, and the `.mph` models are not part of this repository.
 - The critical field and the dipole plateaus come from a two-line fit around
   the anticrossing; they are estimates for the exported parameter ranges.
@@ -199,7 +196,7 @@ If you use this material, please cite it via [`CITATION.cff`](CITATION.cff).
 
 <div align="center">
 
-**Built with COMSOL Multiphysics + Python (NumPy, pandas, Matplotlib).**  
+**Built with Python (NumPy, pandas, Matplotlib).**  
 **Author:** [Daniel Parra Parra](https://github.com/danielparra2) · sasukeda25@gmail.com
 
 </div>

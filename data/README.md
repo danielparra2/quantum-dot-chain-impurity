@@ -1,11 +1,10 @@
 # Data
 
-One tidy table with the eigenvalue exports from COMSOL Multiphysics for the
-five-dot chain simulations.
+One tidy table with the eigenvalue data for the five-dot chain simulations.
 
 ## `eigenvalues.csv`
 
-One row per eigenvalue. 117,335 rows from 18 COMSOL exports.
+One row per eigenvalue. 117,335 rows from 18 source exports.
 
 | Column | Meaning |
 |---|---|
@@ -19,7 +18,7 @@ One row per eigenvalue. 117,335 rows from 18 COMSOL exports.
 | `sweep_unit` | `nm` for positions and radii, `kV/cm` for the field |
 | `mode` | eigenvalue rank at a fixed sweep value (1 = ground state) |
 | `E_eV` | eigenvalue in electron-volts |
-| `source_file` | original COMSOL export |
+| `source_file` | original source export |
 
 The positions and radii are stored in nanometres, not metres, so the table can
 be read directly. The modes are sorted at every sweep value: `mode = 1` is
@@ -27,9 +26,8 @@ always the ground state.
 
 ## `manifest.csv`
 
-Provenance of the 18 source exports: COMSOL model, version, export date, case,
-quantity, row count and the swept range. The raw `.txt` files are not included
-in the repository.
+Provenance of the 18 source exports: model, version, export date, case,
+quantity, row count and the swept range.
 
 ## Reproducing the analysis
 
